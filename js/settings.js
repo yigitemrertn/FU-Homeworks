@@ -67,7 +67,7 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     // Settings Menu Functionality
-    const settingsMenuItems = document.querySelectorAll('.settings-menu li');
+    const settingsMenuItems = document.querySelectorAll('.settings-nav-item');
     const settingsSections = document.querySelectorAll('.settings-section');
 
     // Function to switch active setting section
@@ -89,7 +89,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
 
         // Add active class to the clicked menu item
-        const activeMenuItem = document.querySelector(`.settings-menu li[data-target="${targetId}"]`);
+        const activeMenuItem = document.querySelector(`.settings-nav-item[data-target="${targetId}"]`);
         if (activeMenuItem) {
             activeMenuItem.classList.add('active');
         }
