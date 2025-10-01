@@ -1,0 +1,10 @@
+C:\Yazılım\flappy\flappy\obj\Debug\flappy.csproj.AssemblyReference.cache
+C:\Yazılım\flappy\flappy\obj\Debug\flappy.Form1.resources
+C:\Yazılım\flappy\flappy\obj\Debug\flappy.csproj.GenerateResource.cache
+C:\Yazılım\flappy\flappy\bin\Debug\flappy.exe.config
+C:\Yazılım\flappy\flappy\bin\Debug\flappy.exe
+C:\Yazılım\flappy\flappy\bin\Debug\flappy.pdb
+C:\Yazılım\flappy\flappy\obj\Debug\flappy.Properties.Resources.resources
+C:\Yazılım\flappy\flappy\obj\Debug\flappy.csproj.CoreCompileInputs.cache
+C:\Yazılım\flappy\flappy\obj\Debug\flappy.exe
+C:\Yazılım\flappy\flappy\obj\Debug\flappy.pdb
