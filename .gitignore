@@ -1,0 +1,64 @@
+# Visual Studio / .NET
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Build outputs
+[Bb]in/
+[Oo]bj/
+TestResults/
+*.log
+*.tmp
+
+# NuGet
+packages/
+*.nupkg
+.project.lock.json
+project.fragment.lock.json
+.nuget/
+
+# Visual Studio Code / JetBrains
+.vscode/
+.idea/
+*.iml
+
+# ReSharper
+_ReSharper*/
+*.DotSettings.user
+
+# Rider
+*.sln.iml
+
+# Symbol / pdb / cache
+*.pdb
+*.cache
+*.ilk
+*.idb
+*.class
+
+# Native binaries, temporary / OS files
+*.dll
+*.exe
+*.so
+*.dylib
+*.DS_Store
+Thumbs.db
+
+# Coverage / test
+coverage/
+*.coverage
+*.coveragexml
+
+# Logs
+*.log
+
+# If you intentionally check in OpenCV native DLLs or other runtime assets,
+# remove the relevant *.dll / *.exe lines above or add exceptions:
+# !libs/native/opencv_worldXXX.dll
+
+# Keep project files:
+!*.sln
+!**/*.csproj
+!README.md
