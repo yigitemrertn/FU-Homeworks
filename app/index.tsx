@@ -92,7 +92,7 @@ export default function LoginScreen() {
 
           <Animated.View entering={FadeInDown.delay(600).springify()} style={styles.footer}>
             <Text style={styles.footerText}>Hesabın yok mu? </Text>
-            <Pressable>
+            <Pressable onPress={() => router.push('/signup')}>
               <Text style={styles.registerText}>Kayıt Ol</Text>
             </Pressable>
           </Animated.View>
@@ -259,7 +259,7 @@ const styles = StyleSheet.create({
   footer: {
     flexDirection: 'row',
     justifyContent: 'center',
-    marginTop: AppSpacing.xxxl,
+    marginTop: AppSpacing.xl,
   },
   footerText: {
     color: AppColors.textSecondary,
