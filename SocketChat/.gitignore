@@ -1,0 +1,44 @@
+# Build sonuçları
+bin/
+obj/
+[Bb]uild/
+[Bb]in/
+[Oo]bj/
+
+# Visual Studio ayar dosyaları
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Rider / IntelliJ
+.idea/
+
+# Paketler
+packages/
+*.nupkg
+*.snupkg
+
+# Test sonuçları
+*.trx
+TestResult*/
+BuildLog.*
+
+# Publish çıktıları
+publish/
+
+# Çeşitli
+*.cache
+*.log
+*.pdb
+*.dbmdl
+*.bak
+*.ilk
+*.tmp
+*.vspscc
+*.vssscc
+
+# OS
+.DS_Store
+Thumbs.db
