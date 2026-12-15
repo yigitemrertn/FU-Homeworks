@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forum - Profil</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/profile.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Funnel+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+    /* Avatar çerçevesini tam dolduracak şekilde stil */
+    .profile-header {
+        display: flex;
+        align-items: flex-start;
+        gap: 2.5em;
+        flex-wrap: wrap;
+        margin-bottom: 2rem;
+        background: rgba(255,255,255,0.5);
+        border-radius: 12px;
+        padding: 2rem;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+    .profile-avatar-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 140px;
+        min-width: 140px;
+        margin-right: 0;
+    }
+    .profile-avatar {
+        width: 130px;
+        height: 130px;
+        border-radius: 50%;
+        border: 3px solid #3498db;
+        background: #f5f5f5;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 0;
+        position: relative;
+        flex-shrink: 0;
+    }
+    .profile-avatar img#avatarImage {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 50%;
+        display: block;
+        background: #f5f5f5;
+    }
+    #follow-button {
+        margin-top: 18px;
+        margin-bottom: 0;
+        padding: 8px 0;
+        border-radius: 20px;
+        border: none;
+        background: #3498db; /* Forumun ana mavisi */
+        color: #fff;
+        font-weight: 600;
+        cursor: pointer;
+        font-size: 1em;
+        width: 120px;
+        max-width: 120px;
+        align-self: center;
+        text-align: center;
+        box-shadow: 0 2px 8px rgba(52,152,219,0.08);
+        transition: background 0.18s, box-shadow 0.18s;
+        display: block;
+        z-index: 2;
+    }
+
+    #follow-button:active {
+        box-shadow: 0 1px 2px rgba(52,152,219,0.12);
+    }
+    .profile-info {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        min-width: 220px;
+    }
+    .profile-name {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #2c3e50;
+        margin: 0;
+    }
+    .profile-username {
+        font-size: 1.1rem;
+        color: #7f8c8d;
+        margin: 0;
+    }
+    .profile-bio {
+        font-size: 1rem;
+        color: #34495e;
+        line-height: 1.5;
+        margin: 0;
+    }
+    .profile-stats {
+        display: flex;
+        gap: 2.5em;
+        justify-content: center;
+        margin-top: 0.5em;
+    }
+    .stat-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    .stat-value {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #2c3e50;
+    }
+    .stat-label {
+        font-size: 0.9rem;
+        color: #7f8c8d;
+    }
+    @media (max-width: 900px) {
+        .profile-header {
+            flex-direction: column;
+            align-items: center;
+            gap: 1.2em;
+            padding: 1.2rem;
+        }
+        .profile-avatar-wrapper {
+            margin-bottom: 1.2em;
+        }
+        .profile-info {
+            min-width: 0;
+            width: 100%;
+            align-items: center;
+            text-align: center;
+        }
+        .profile-stats {
+            gap: 1.5em;
+        }
+    }
+    .posts-container,
+    .comments-container {
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        border: 1px solid #e0e0e0;
+        padding: 1.2rem 1.5rem;
+        margin-bottom: 1.2rem;
+        transition: box-shadow 0.2s, border 0.2s, background 0.2s;
+        min-width: 220px;
+        max-width: 420px;
+        word-break: break-word;
+    }
+
+    .profile-avatar-modal {
+        display: none;
+    }
+    .profile-avatar-modal img {
+        max-width: 90vw;
+        max-height: 90vh;
+        border-radius: 10px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+        background: #fff;
+    }
+
+    @media (max-width: 700px) {
+        .profile-header {
+            flex-direction: column;
+            align-items: center;
+            gap: 1.2em;
+        }
+        .posts-container,
+        .comments-container {
+            min-width: 0;
+            max-width: 98vw;
+            padding: 1.1rem 0.8rem;
+        }
+    }
+
+    /* --- DARK MODE CARD STYLES --- */
+    body.dark-mode .posts-container,
+    body.dark-mode .comments-container {
+        background: #23243a;
+        color: #f5f5f5;
+        box-shadow: 0 4px 16px rgba(108,182,255,0.10);
+        border: 2px solid #33364d;
+    }
+
+    .profile-alert {
+        margin-top: 12px;
+        margin-bottom: 0;
+        padding: 10px 18px;
+        border-radius: 8px;
+        background: #eaf6ff;
+        color: #3498db;
+        font-weight: 500;
+        font-size: 1rem;
+        box-shadow: 0 2px 8px rgba(52,152,219,0.06);
+        display: none;
+        text-align: center;
+        z-index: 10;
+        position: relative;
+        transition: opacity 0.2s;
+        opacity: 1;
+    }
+
+    .user-post-card {
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 2px 8px rgba(52,152,219,0.08);
+        border: 1px solid #e0eafc;
+        padding: 1.2rem 1.5rem 1.1rem 1.5rem;
+        margin-bottom: 1.2rem;
+        min-width: 220px;
+        max-width: 420px;
+        word-break: break-word;
+        transition: box-shadow 0.2s, border 0.2s, background 0.2s;
+        position: relative;
+    }
+    .user-post-card-title {
+        color: #3498db;
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        margin-top: 0;
+    }
+    .user-post-card-content {
+        color: #444;
+        font-size: 1.05rem;
+        margin-bottom: 1.2rem;
+        line-height: 1.5;
+    }
+    .user-post-card-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4em;
+        background: #f4f9ff;
+        color: #3498db;
+        border-radius: 2em;
+        padding: 0.5em 1.2em;
+        font-weight: 500;
+        font-size: 1.05rem;
+        text-decoration: none;
+        transition: background 0.18s, color 0.18s;
+    }
+    .user-post-card-link:hover {
+        background: #eaf6ff;
+        color: #217dbb;
+    }
+    .user-post-card-link i {
+        font-size: 1.1em;
+    }
+    @media (max-width: 700px) {
+        .user-post-card {
+            min-width: 0;
+            max-width: 98vw;
+            padding: 1.1rem 0.8rem 1rem 0.8rem;
+        }
+    }
+    body.dark-mode .user-post-card {
+        background: #23243a;
+        color: #f5f5f5;
+        box-shadow: 0 4px 16px rgba(108,182,255,0.10);
+        border: 2px solid #33364d;
+    }
+    body.dark-mode .user-post-card-title {
+        color: #4ea3f7;
+    }
+    body.dark-mode .user-post-card-content {
+        color: #e0e0e0;
+    }
+    body.dark-mode .user-post-card-link {
+        background: #1a233a;
+        color: #4ea3f7;
+    }
+    body.dark-mode .user-post-card-link:hover {
+        background: #23243a;
+        color: #3498db;
+    }
+    .user-comment-card {
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 2px 8px rgba(52,152,219,0.08);
+        border: 1px solid #e0eafc;
+        padding: 1.2rem 1.5rem 1.1rem 1.5rem;
+        margin-bottom: 1.2rem;
+        min-width: 220px;
+        max-width: 420px;
+        word-break: break-word;
+        transition: box-shadow 0.2s, border 0.2s, background 0.2s;
+        position: relative;
+    }
+    .user-comment-card-content {
+        color: #444;
+        font-size: 1.05rem;
+        margin-bottom: 1.2rem;
+        line-height: 1.5;
+    }
+    .user-comment-card-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4em;
+        background: #f4f9ff;
+        color: #3498db;
+        border-radius: 2em;
+        padding: 0.5em 1.2em;
+        font-weight: 500;
+        font-size: 1.05rem;
+        text-decoration: none;
+        transition: background 0.18s, color 0.18s;
+    }
+    .user-comment-card-link:hover {
+        background: #eaf6ff;
+        color: #217dbb;
+    }
+    .user-comment-card-link i {
+        font-size: 1.1em;
+    }
+    @media (max-width: 700px) {
+        .user-comment-card {
+            min-width: 0;
+            max-width: 98vw;
+            padding: 1.1rem 0.8rem 1rem 0.8rem;
+        }
+    }
+    body.dark-mode .user-comment-card {
+        background: #23243a;
+        color: #f5f5f5;
+        box-shadow: 0 4px 16px rgba(108,182,255,0.10);
+        border: 2px solid #33364d;
+    }
+    body.dark-mode .user-comment-card-content {
+        color: #e0e0e0;
+    }
+    body.dark-mode .user-comment-card-link {
+        background: #1a233a;
+        color: #4ea3f7;
+    }
+    body.dark-mode .user-comment-card-link:hover {
+        background: #23243a;
+        color: #3498db;
+    }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo-container">
+                <a href="/" class="logo"><h1>ForumFU</h1></a>
+            </div>
+            <div class="search-container">
+                <input type="text" id="search-input" placeholder="Forumda ara..." class="search-input">
+                <button class="search-button" aria-label="Ara">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+            <div class="nav-controls">
+                <button class="search-button-mobile" aria-label="Ara">
+                    <i class="fas fa-search"></i>
+                </button>
+                <button class="theme-toggle" aria-label="Toggle Dark Mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="auth-buttons" id="authButtons">
+                    <a href="login.html" class="auth-button login-button">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Giriş Yap
+                    </a>
+                    <a href="registration.html" class="auth-button register-button">
+                        <i class="fas fa-user-plus"></i>
+                        Kayıt Ol
+                    </a>
+                </div>
+                <div class="hamburger-container" id="hamburgerContainer" style="display: none;">
+                    <button class="hamburger-button" aria-label="Menüyü Aç">
+                        <span class="hamburger-icon"></span> 
+                    </button>
+                    <div class="hamburger-menu">
+                        <a href="/" class="menu-item">
+                            <i class="fas fa-home"></i>
+                            Ana Sayfa
+                        </a>
+                        <a href="create-post.html" class="menu-item">
+                            <i class="fas fa-plus-circle"></i>
+                            Konu Oluştur
+                        </a>
+                        <a href="profile.html" class="menu-item">
+                            <i class="fas fa-user"></i>
+                            Profil
+                        </a>
+                        <a href="settings.html" class="menu-item">
+                            <i class="fas fa-cog"></i>
+                            Ayarlar
+                        </a>
+                        <a href="../logout.php" class="menu-item" id="logoutButton">
+                            <i class="fas fa-sign-out-alt"></i>
+                            Çıkış Yap
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <main>
+        <div class="search-dropdown">
+            <div class="search-container">
+                <input type="text" id="search-input-mobile" placeholder="Forumda ara..." class="search-input">
+                <button class="search-button">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+        </div>
+        <div class="main-content">
+            
+            <main class="profile-container">
+                <!-- Profile Header -->
+                <div class="profile-header">
+                    <div class="profile-avatar-wrapper">
+                        <div class="profile-avatar">
+                            <img src="images/default-avatar.png" alt="Profile Avatar" id="avatarImage" style="cursor:pointer;">
+                        </div>
+                        <button id="follow-button" class="follow-btn" tabindex="0">Takip Et</button>
+                        <div id="profileAlert" class="profile-alert"></div>
+                    </div>
+                    <div class="profile-info">
+                        <h1 class="profile-name" id="profileName">Kullanıcı Adı</h1>
+                        <p class="profile-username" id="profileUsername">@kullanici</p>
+                        <div class="profile-stats">
+                            <div class="stat-item">
+                                <span class="stat-value" id="postCount">0</span>
+                                <span class="stat-label">Gönderi</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value" id="followersCount">0</span>
+                                <span class="stat-label">Takipçi</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value" id="commentCount">0</span>
+                                <span class="stat-label">Yorum</span>
+                            </div>
+                        </div>
+                        <p class="profile-bio" id="profileBio" style="margin-top:1em;">Bu kullanıcının henüz bir biyografisi bulunmuyor.</p>
+                    </div>
+                </div>
+
+                <!-- Profile Menu -->
+                <div class="profile-menu">
+                    <button class="profile-menu-item active" data-section="posts">
+                        <i class="fas fa-clipboard-list"></i>
+                        Gönderiler
+                    </button>
+                    <button class="profile-menu-item" data-section="comments">
+                        <i class="fas fa-comment"></i>
+                        Yorumlar
+                    </button>
+                    <button class="profile-menu-item" data-section="about">
+                        <i class="fas fa-info-circle"></i>
+                        Hakkında
+                    </button>
+                </div>
+
+                <!-- Profile Content -->
+                <div class="profile-content">
+                    <!-- Posts Section -->
+                    <div class="profile-section active" id="posts-section">
+                        <div class="posts-container" id="userPostsContainer">
+                            <!-- Kullanıcının gönderileri burada listelenecek -->
+                        </div>
+                    </div>
+                    <!-- Comments Section -->
+                    <div class="profile-section" id="comments-section">
+                        <div class="comments-container" id="userCommentsContainer">
+                            <!-- Kullanıcının yorumları burada listelenecek -->
+                        </div>
+                    </div>
+                    <!-- About Section -->
+                    <div class="profile-section" id="about-section">
+                        <div class="about-content">
+                            <h3>Hakkında</h3>
+                            <div class="about-info">
+                                <div class="info-item">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    <span id="joinDate">Katılım: </span>
+                                </div>
+                                <div class="info-item">
+                                    <i class="fas fa-user"></i>
+                                    <span id="aboutBio">Bio yükleniyor...</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Avatar modal -->
+            <div id="avatarModal" class="profile-avatar-modal">
+                <img id="avatarModalImg" src="" alt="Büyük Profil Fotoğrafı">
+            </div>
+
+            <aside class="featured-topics">
+                <div class="featured-header">
+                    <h2>Benzer Profiller</h2>
+                </div>
+                <div class="featured-list" id="similarProfiles">
+                    <!-- Benzer profiller JS ile yüklenecek -->
+                </div>
+            </aside>
+        </div>
+    </main>
+    <script src="js/hamburger.js"></script>
+    <script src="js/theme-toggle.js"></script>
+    <script src="js/profile.js"></script>
+    <script src="js/search.js"></script>
+    <script>
+document.addEventListener('DOMContentLoaded', function() {
+    fetch('../status.php')
+        .then(response => response.json())
+        .then(data => {
+            const authButtons = document.getElementById('authButtons');
+            const hamburgerContainer = document.getElementById('hamburgerContainer');
+            if (data.loggedIn) {
+                authButtons.style.display = 'none';
+                hamburgerContainer.style.display = 'block';
+            } else {
+                authButtons.style.display = 'flex';
+                hamburgerContainer.style.display = 'none';
+                // Giriş yapılmamışsa login.html'e yönlendir
+                window.location.href = 'login.html';
+            }
+        })
+        .catch(error => {
+            console.error('Error checking login status:', error);
+        });
+
+    setupLogoutButton();
+
+    // Hamburger menüdeki Profil linkini dinamik olarak yönlendir
+    const profileMenuLink = document.querySelector('.hamburger-menu a.menu-item[href="profile.html"]');
+    if (profileMenuLink) {
+        fetch('../status.php')
+            .then(res => res.json())
+            .then(data => {
+                if (data.loggedIn && data.userId) {
+                    profileMenuLink.href = `profile.html?id=${data.userId}`;
+                } else {
+                    profileMenuLink.href = 'login.html';
+                }
+            });
+    }
+
+    // Takip Et / Takipten Çık butonu işlevi
+    const urlParams = new URLSearchParams(window.location.search);
+    const userId = urlParams.get('id');
+    const followButton = document.getElementById('follow-button');
+    const profileAlert = document.getElementById('profileAlert');
+    if (followButton && userId) {
+        fetch('../status.php')
+            .then(res => res.json())
+            .then(status => {
+                if (status.loggedIn && String(status.userId) === String(userId)) {
+                    followButton.style.display = 'none';
+                } else {
+                    followButton.style.display = 'block';
+                    // Takip durumu kontrolü
+                    fetch('api/user/check-follow-status.php?user_id=' + encodeURIComponent(userId))
+                        .then(res => res.json())
+                        .then(data => {
+                            if (data.is_following) {
+                                followButton.textContent = 'Takipten Çık';
+                                followButton.classList.add('following');
+                            } else {
+                                followButton.textContent = 'Takip Et';
+                                followButton.classList.remove('following');
+                            }
+                        });
+                }
+            });
+
+        followButton.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            const formData = new FormData();
+            formData.append('userId', userId);
+            fetch('api/user/toggle-follow.php', {
+                method: 'POST',
+                body: formData
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    // Durumu güncelle
+                    if (followButton.classList.contains('following')) {
+                        followButton.textContent = 'Takip Et';
+                        followButton.classList.remove('following');
+                    } else {
+                        followButton.textContent = 'Takipten Çık';
+                        followButton.classList.add('following');
+                    }
+                    showProfileAlert(data.message, false);
+                    // Takipçi sayısını güncelle
+                    updateFollowersCount();
+                } else {
+                    showProfileAlert(data.message || 'İşlem başarısız', true);
+                }
+            });
+        });
+
+        function updateFollowersCount() {
+            fetch(`api/user/get-user-profile.php?id=${userId}`)
+                .then(res => res.json())
+                .then(data => {
+                    if (data.success && data.profile) {
+                        const followersCount = document.getElementById('followersCount');
+                        if (followersCount) {
+                            followersCount.textContent = data.profile.followers_count || 0;
+                        }
+                    }
+                });
+        }
+
+        function showProfileAlert(message, isError) {
+            if (!profileAlert) return;
+            profileAlert.textContent = message;
+            profileAlert.classList.remove('error', 'show');
+            if (isError) profileAlert.classList.add('error');
+            profileAlert.classList.add('show');
+            setTimeout(() => {
+                profileAlert.classList.remove('show');
+            }, 2500);
+        }
+    }
+
+    // Avatar modal aç/kapat
+    const avatarImg = document.getElementById('avatarImage');
+    const avatarModal = document.getElementById('avatarModal');
+    const avatarModalImg = document.getElementById('avatarModalImg');
+    if (avatarImg && avatarModal && avatarModalImg) {
+        avatarImg.addEventListener('click', function() {
+            avatarModalImg.src = avatarImg.src;
+            avatarModal.classList.add('active');
+        });
+        avatarModal.addEventListener('click', function(e) {
+            if (e.target === avatarModal) {
+                avatarModal.classList.remove('active');
+                avatarModalImg.src = '';
+            }
+        });
+    }
+
+    // Benzer profilleri yükle
+    fetch('../status.php')
+        .then(res => res.json())
+        .then(status => {
+            loadSimilarProfiles(status.userId);
+        });
+});
+
+function setupLogoutButton() {
+    const logoutButton = document.getElementById('logoutButton');
+    if (logoutButton) {
+        logoutButton.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation(); // Hamburger menü kapanmasını engelle
+
+            fetch('../logout.php')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        window.location.href = '../index.html';
+                    } else {
+                        console.error('Çıkış yapılamadı');
+                    }
+                })
+                .catch(error => {
+                    console.error('Çıkış yapılırken hata oluştu:', error);
+                });
+        });
+    }
+}
+
+function loadSimilarProfiles(currentUserId) {
+    fetch('../get_profile.php?random=1')
+        .then(res => res.json())
+        .then(data => {
+            const container = document.getElementById('similarProfiles');
+            if (!container) return;
+            if (data.similar && data.similar.length > 0) {
+                container.innerHTML = data.similar
+                    .filter(u => String(u.id) !== String(currentUserId))
+                    .map(u => `
+                        <div class="featured-item" style="cursor:pointer;" onclick="window.location.href='profile.html?id=${u.id}'">
+                            <div class="featured-icon">
+                                <img src="${u.avatar ? u.avatar : 'images/default-avatar.png'}" alt="@${u.username}" style="width:40px;height:40px;object-fit:cover;border-radius:50%;">
+                            </div>
+                            <div class="featured-content">
+                                <h3>${u.name} ${u.surname}</h3>
+                                <p>@${u.username} • ${u.followers_count} takipçi</p>
+                            </div>
+                        </div>
+                    `).join('') || '<p>Benzer profil bulunamadı.</p>';
+            } else {
+                container.innerHTML = '<p>Benzer profil bulunamadı.</p>';
+            }
+        });
+}
+    </script>
+</body>
+</html>
